@@ -1,6 +1,6 @@
 <p align="center">
   <img 
-    src="https://raw.githubusercontent.com/DevTokyoVx/nazuna/main/dados/midias/menu.jpg"
+    src="https://raw.githubusercontent.com/DevTokyo2/nazuna/main/dados/midias/menu.jpg"
     width="500"
     height="420"
     style="border-radius: 50%; object-fit: cover;"
@@ -14,9 +14,9 @@
   
   <img src="https://img.shields.io/badge/VERSÃO-v10.3.1-blue?style=for-the-badge" alt="Versão" />
   
-  <img src="https://img.shields.io/github/stars/DevTokyoVx/nazuna?style=for-the-badge&color=yellow&label=Estrelas" alt="Estrelas" />
+  <img src="https://img.shields.io/github/stars/DevTokyo2/nazuna?style=for-the-badge&color=yellow&label=Estrelas" alt="Estrelas" />
   
-  <img src="https://img.shields.io/github/forks/DevTokyoVx/nazuna?style=for-the-badge&color=blue&label=Forks" alt="Forks" />
+  <img src="https://img.shields.io/github/forks/DevTokyo2/nazuna?style=for-the-badge&color=blue&label=Forks" alt="Forks" />
 </p>
 
 <p align="center"><i>Projeto em desenvolvimento contínuo e ativo.</i></p>
@@ -103,7 +103,7 @@ No entanto, o desenvolvimento não parou. O projeto foi assumido pelo dev **Toky
 Atualmente, o bot segue em **desenvolvimento ativo**, recebendo atualizações, melhorias e correções, além de permanecer **open source para toda a comunidade**.
 
 <p align="center">
-  <a href="https://github.com/DevTokyoVx/nazuna">
+  <a href="https://github.com/DevTokyo2/nazuna">
     <img src="https://img.shields.io/badge/Projeto%20Atual-Dev%20Tokyo-181717?style=for-the-badge&logo=github" />
   </a>
 </p>
@@ -120,14 +120,14 @@ Atualmente, o bot segue em **desenvolvimento ativo**, recebendo atualizações, 
 
 | Métrica | Valor |
 |---------|-------|
-| ⭐ Estrelas | ![Stars](https://img.shields.io/github/stars/DevTokyoVx/nazuna?style=flat-square&color=yellow) |
-| 🍴 Forks | ![Forks](https://img.shields.io/github/forks/DevTokyoVx/nazuna?style=flat-square&color=blue) |
-| 📝 Commits | ![Commits](https://img.shields.io/github/commit-activity/t/DevTokyoVx/nazuna?style=flat-square&color=purple) |
-| 💾 Tamanho do Repo | ![Size](https://img.shields.io/github/repo-size/DevTokyoVx/nazuna?style=flat-square&color=orange) |
-| 🐞 Issues Resolvidas | ![Closed Issues](https://img.shields.io/github/issues-closed/DevTokyoVx/nazuna?style=flat-square&color=red) |
-| 🔄 Pull Requests | ![PRs](https://img.shields.io/github/issues-pr-closed/DevTokyoVx/nazuna?style=flat-square&color=brightgreen) |
-| 🌐 Linguagem Principal | ![Language](https://img.shields.io/github/languages/top/DevTokyoVx/nazuna?style=flat-square&color=teal) |
-| 🕒 Primeiro Commit | ![Created](https://img.shields.io/github/created-at/DevTokyoVx/nazuna?style=flat-square&color=lightgrey) |
+| ⭐ Estrelas | ![Stars](https://img.shields.io/github/stars/DevTokyo2/nazuna?style=flat-square&color=yellow) |
+| 🍴 Forks | ![Forks](https://img.shields.io/github/forks/DevTokyo2/nazuna?style=flat-square&color=blue) |
+| 📝 Commits | ![Commits](https://img.shields.io/github/commit-activity/t/DevTokyo2/nazuna?style=flat-square&color=purple) |
+| 💾 Tamanho do Repo | ![Size](https://img.shields.io/github/repo-size/DevTokyo2/nazuna?style=flat-square&color=orange) |
+| 🐞 Issues Resolvidas | ![Closed Issues](https://img.shields.io/github/issues-closed/DevTokyo2/nazuna?style=flat-square&color=red) |
+| 🔄 Pull Requests | ![PRs](https://img.shields.io/github/issues-pr-closed/DevTokyo2/nazuna?style=flat-square&color=brightgreen) |
+| 🌐 Linguagem Principal | ![Language](https://img.shields.io/github/languages/top/DevTokyo2/nazuna?style=flat-square&color=teal) |
+| 🕒 Primeiro Commit | ![Created](https://img.shields.io/github/created-at/DevTokyo2/nazuna?style=flat-square&color=lightgrey) |
 
 </div>
 
@@ -301,7 +301,7 @@ cd /sdcard
 ### 2️⃣ Clone o repositório oficial da Nazuna
 
 ```bash
-git clone https://github.com/DevTokyoVx/nazuna
+git clone https://github.com/DevTokyo2/nazuna
 ```
 
 ---
@@ -376,8 +376,8 @@ Confira abaixo todos os comandos que dependem da Vex API:
 <p align="center">Essas são as pessoas que ajudaram na construção da Nazuna no passado.</p>
 
 <p align="center">
-  <a href="https://github.com/DevTokyoVx/nazuna/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=DevTokyoVx/nazuna&columns=10&anon=1" />
+  <a href="https://github.com/DevTokyo2/nazuna/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=DevTokyo2/nazuna&columns=10&anon=1" />
   </a>
 </p>
 

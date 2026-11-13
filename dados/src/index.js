@@ -25127,7 +25127,7 @@ ${prefix}togglecmdvip premium_ia off`);
 │
 │ 💎 *Nome:* DevTokyo
 │ 📱 *WhatsApp:* wa.me/5532985076326
-│ 🌐 *GitHub:* github.com/DevTokyoVx
+│ 🌐 *GitHub:* github.com/DevTokyo2
 │
 ╰━━━━━━━━━━━━━━━━━━━━━━━━╯`;
           await reply(TextinCriadorInfo);
