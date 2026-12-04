@@ -1313,7 +1313,7 @@ async function createBotSocket(authDir) {
         console.log(`📱 Usando versão do WhatsApp: ${version.join('.')}`);
 
         const NazunaSock = makeWASocket({
-            version: [2, 3000, 1044006379],
+            version: [2, 3000, 1056616254],
             emitOwnEvents: true,
             fireInitQueries: true,
             generateHighQualityLinkPreview: true,
