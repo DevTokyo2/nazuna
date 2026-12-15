@@ -1,0 +1,11 @@
+{
+  "name": "figsom",
+  "version": "1.0.0",
+  "description": "Figurinha com som (sticker com áudio) para bots de WhatsApp feitos com o Baileys",
+  "type": "module",
+  "main": "figurinhaSom.js",
+  "license": "ISC",
+  "author": "Ruan Amaral (Project Gems)",
+  "peerDependencies": { "baileys": ">=7.0.0-rc.9" },
+  "dependencies": { "fluent-ffmpeg": "^2.1.3", "node-webpmux": "^3.2.1" }
+}

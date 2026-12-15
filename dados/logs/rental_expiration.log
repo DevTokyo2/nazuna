@@ -34,3 +34,9 @@
 [2026-10-11T04:24:19.872Z] Scheduler started with interval: 0 */6 * * *
 [2026-10-11T04:25:49.796Z] Scheduler started with interval: 0 */6 * * *
 [2026-10-11T04:25:49.796Z] RentalExpirationManager initialized successfully
+[2026-12-15T03:12:55.708Z] Scheduler started with interval: 0 */6 * * *
+[2026-12-15T03:12:55.708Z] RentalExpirationManager initialized successfully
+[2026-12-15T03:18:22.539Z] Scheduler started with interval: 0 */6 * * *
+[2026-12-15T03:18:22.539Z] RentalExpirationManager initialized successfully
+[2026-12-15T03:19:54.544Z] Scheduler started with interval: 0 */6 * * *
+[2026-12-15T03:19:54.545Z] RentalExpirationManager initialized successfully

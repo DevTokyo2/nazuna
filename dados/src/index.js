@@ -79,6 +79,15 @@ function patchBaileysNewsletterFollow() {
 patchBaileysNewsletterFollow();
 
 
+
+
+import {
+  enviarFigurinhaSom,
+  LIMITE_SEGUNDOS
+} from './funcs/figsom/figurinhaSom.js';
+
+
+
 import {
   downloadContentFromMessage,
   generateWAMessageFromContent,
@@ -20447,6 +20456,80 @@ Se não definir cores, a API usa padrão automaticamente.`
         }
         break;
 
+
+
+        case '2048':
+        case 'tictactoe':
+        case 'minado':
+        case 'damas':
+        case 'cassino':
+        case 'dinorunner':
+        case 'breakout':
+        case 'neonsnake':
+      case 'jogohtml':
+        try {
+const htmlPath = pathz.join(__dirname, 'assets', 'htmls', `${command}.html`);
+          if (!fs.existsSync(htmlPath)) return reply(`❌ Arquivo assets/htmls/${command} não encontrado.`);
+          const button = await fsPromises.readFile(htmlPath, 'utf8');
+          const richHtml = {
+            botForwardedMessage: {
+              message: {
+                richResponseMessage: {
+                  messageType: 1,
+                  unifiedResponse: {
+                    data: Buffer.from(
+                      JSON.stringify({
+                        __typename: "GenAIUnifiedResponse",
+                        response_id: crypto.randomUUID(),
+                        sections: [
+                          {
+                            __typename: "GenAIUnifiedResponseSection",
+                            view_model: {
+                              __typename: "GenAISingleLayoutViewModel",
+                              primitive: {
+                                __typename: "FOAHtmlPrimitiveDemoDONOTUSE",
+                                trusted_sources: [],
+                                payload: button
+                              },
+                            },
+                          },
+                        ],
+                      }),
+                    ).toString("base64"),
+                  },
+                  contextInfo: {
+                    isForwarded: true,
+                    forwardOrigin: 4,
+                  },
+                },
+              },
+            },
+          };
+
+          await nazu.relayMessage(from, richHtml, {});
+        } catch (e) {
+          console.error("Erro no comando 'jogohtml':", e);
+          await reply("Ocorreu um erro 💔");
+        }
+        break;
+        
+        
+        case 'jogoshtml':
+        reply(`Jogos disponíveis:
+${prefix}damas
+${prefix}2048
+
+${prefix}tictactoe
+${prefix}minado
+
+${prefix}cassino
+${prefix}dinorunner
+
+${prefix}breakout
+${prefix}neonsnake
+`)
+        break
+        
       case 'zipbot':
       case 'zip-bot':
       case 'botzip':
@@ -25829,6 +25912,76 @@ break;
           await reply("❌ Ocorreu um erro interno. Tente novamente em alguns minutos.");
         }
         break;
+        
+        case 'figsom':
+  try {
+    const quoted = info.message?.extendedTextMessage?.contextInfo?.quotedMessage;
+
+    const unwrap = (msg) => {
+      if (!msg) return null;
+      return msg.viewOnceMessageV2?.message ||
+             msg.viewOnceMessage?.message ||
+             msg;
+    };
+
+    const atual = unwrap(info.message);
+    const citado = unwrap(quoted);
+
+
+    const imagem = citado?.imageMessage || atual?.imageMessage;
+    const video = citado?.videoMessage || atual?.videoMessage;
+
+
+    const audioMsg =
+      citado?.audioMessage ||
+      atual?.audioMessage;
+
+    if (!imagem && !video) {
+      return reply(`Marque uma imagem ou vídeo para criar a figurinha com som.\n\nExemplo: ${prefix + command}`);
+    }
+
+    let tipo = video ? 'video' : 'image';
+    let midiaMsg = video || imagem;
+
+    if (video && video.seconds > 8) {
+      return reply('❌ O vídeo precisa ter no máximo 8 segundos.');
+    }
+
+
+    if (!audioMsg && !video) {
+      return reply('❌ Você precisa fornecer um áudio junto com a imagem.');
+    }
+
+    const bufferMidia = await getFileBuffer(
+      midiaMsg,
+      tipo
+    );
+
+    const bufferAudio = video && !audioMsg
+      ? bufferMidia
+      : await getFileBuffer(audioMsg, 'audio');
+
+    await enviarFigurinhaSom(
+      nazu,
+      from,
+      {
+        midia: bufferMidia,
+        tipo,
+        audio: bufferAudio,
+        pacote: nomebot,
+        autor: pushname
+      },
+      {
+        quoted: info
+      }
+    );
+
+  } catch (e) {
+    console.error('Erro no comando figsom:', e);
+    await reply('❌ Não foi possível criar a figurinha com som. Verifique as mídias e tente novamente.');
+  }
+  break;
+  
       case 'st2':
       case 'stk2':
       case 'sticker2':
