@@ -1,21 +1,16 @@
-//pessoal não tem problema o token estar aqui
-//já que ele só tem permissão para um único repositório que é o de
-//uploads
-//agradeço 👊🏼❤️
 
 import axios from 'axios';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-
 const CONFIG = {
     GITHUB: {
         REPO: 'DevTokyo2/uploads',
         API_URL: 'https://api.github.com/repos',
-        TOKEN: "em breve"
+        TOKEN: 'em breve'
     },
-};
+
     FILE_TYPES: {
         fotos: [
             'png', 'jpg', 'jpeg', 'gif', 'webp',
@@ -38,13 +33,12 @@ const CONFIG = {
             'iso', 'apk', 'rtf', 'epub',
             'txt', 'json', 'xml', 'csv',
             'md', 'html', 'css', 'js', 'sql'
-        ],
+        ]
     },
 
     MAX_FILE_SIZE_MB: 50,
-    DEFAULT_TIMEOUT_MS: 120000,
+    DEFAULT_TIMEOUT_MS: 120000
 };
-
 
 const EXTENSION_TO_FOLDER_MAP = new Map();
 
@@ -54,14 +48,10 @@ for (const [folder, extensions] of Object.entries(CONFIG.FILE_TYPES)) {
     }
 }
 
-
 class FileTypeDetector {
-
     static mimeCache = new Map();
 
     static SIGNATURES = {
-
-
         'ffd8ff': {
             ext: 'jpg',
             mime: 'image/jpeg'
@@ -92,10 +82,8 @@ class FileTypeDetector {
             mime: 'image/tiff'
         },
 
-
         '52494646': {
             handler: (buffer) => {
-
                 const type = buffer.toString('hex', 8, 12);
 
                 const types = {
@@ -122,13 +110,11 @@ class FileTypeDetector {
             }
         },
 
-
         '0000001c66747970': {
             handler: (buffer) => {
+                const brand = buffer.toString('hex', 8, 12);
 
-                const brand = buffer.toString('hex', 16, 24);
-
-                if (brand === '6d703432') {
+                if (brand === '4d344120') {
                     return {
                         ext: 'm4a',
                         mime: 'audio/mp4'
@@ -147,12 +133,10 @@ class FileTypeDetector {
             mime: 'video/mp4'
         },
 
-
         '494433': {
             ext: 'mp3',
             mime: 'audio/mpeg'
         },
-
 
         'fffb': {
             ext: 'mp3',
@@ -174,12 +158,10 @@ class FileTypeDetector {
             mime: 'audio/ogg'
         },
 
-
         '1a45dfa3': {
             ext: 'mkv',
             mime: 'video/x-matroska'
         },
-
 
         '25504446': {
             ext: 'pdf',
@@ -216,16 +198,14 @@ class FileTypeDetector {
             mime: 'text/html'
         },
 
-
         '4d5a': {
             ext: 'exe',
-            mime: 'application/x-ms-download'
-        },
+            mime: 'application/x-msdownload'
+        }
     };
 
     static detect(buffer) {
-
-        if (!Buffer.isBuffer(buffer) || buffer.length < 8) {
+        if (!Buffer.isBuffer(buffer) || buffer.length < 2) {
             return {
                 ext: 'bin',
                 mime: 'application/octet-stream'
@@ -238,14 +218,11 @@ class FileTypeDetector {
             return this.mimeCache.get(cacheKey);
         }
 
-        for (let len = 16; len >= 2; len -= 2) {
-
+        for (let len = Math.min(16, buffer.length * 2); len >= 2; len -= 2) {
             const hex = buffer.toString('hex', 0, len / 2);
+            const sig = this.SIGNATURES[hex];
 
-            if (this.SIGNATURES[hex]) {
-
-                const sig = this.SIGNATURES[hex];
-
+            if (sig) {
                 const result =
                     typeof sig.handler === 'function'
                         ? sig.handler(buffer)
@@ -257,7 +234,6 @@ class FileTypeDetector {
                 }
             }
         }
-
 
         const textSample = buffer
             .toString('utf8', 0, 50)
@@ -280,7 +256,7 @@ class FileTypeDetector {
                 mime: 'application/xml'
             };
         }
-        
+
         const fallbackResult = {
             ext: 'bin',
             mime: 'application/octet-stream'
@@ -292,15 +268,55 @@ class FileTypeDetector {
     }
 }
 
+class GitHubUploader {
+    constructor(token, repo) {
+        this.headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${token}`,
+            'X-GitHub-Api-Version': '2022-11-28'
+        };
+
+        this.apiUrl = `${CONFIG.GITHUB.API_URL}/${repo}/contents`;
+    }
+
+    async upload(buffer, filePath) {
+        const base64Content = buffer.toString('base64');
+
+        const response = await axios.put(
+            `${this.apiUrl}/${filePath.split('/').map(encodeURIComponent).join('/')}`,
+            {
+                message: `Upload: ${filePath}`,
+                content: base64Content
+            },
+            {
+                headers: this.headers,
+                timeout: CONFIG.DEFAULT_TIMEOUT_MS
+            }
+        );
+
+        return response.data.content;
+    }
+
+    async delete(filePath, sha) {
+        await axios.delete(
+            `${this.apiUrl}/${filePath.split('/').map(encodeURIComponent).join('/')}`,
+            {
+                headers: this.headers,
+                timeout: CONFIG.DEFAULT_TIMEOUT_MS,
+                data: {
+                    message: `Delete: ${filePath}`,
+                    sha
+                }
+            }
+        );
+    }
+}
 
 class UploaderService {
-
     constructor(config) {
-
-        if (!config.GITHUB.TOKEN) {
-            throw new Error('Token do GitHub não configurado.');
-        }
-
+if (!config.GITHUB.TOKEN) {
+    console.warn('[Uploader] Token do GitHub não configurado.');
+}
         this.uploader = new GitHubUploader(
             config.GITHUB.TOKEN,
             config.GITHUB.REPO
@@ -311,11 +327,14 @@ class UploaderService {
     }
 
     async upload(buffer, deleteAfter10Min = false) {
-
         if (!Buffer.isBuffer(buffer)) {
             throw new Error(
                 'Entrada inválida: o dado fornecido não é um Buffer.'
             );
+        }
+
+        if (buffer.length === 0) {
+            throw new Error('Arquivo vazio.');
         }
 
         if (buffer.length > this.maxSizeBytes) {
@@ -337,7 +356,6 @@ class UploaderService {
         const filePath = `${folder}/${fileName}`;
 
         try {
-
             const { download_url, sha } =
                 await this.uploader.upload(buffer, filePath);
 
@@ -348,31 +366,27 @@ class UploaderService {
             }
 
             if (deleteAfter10Min) {
+                if (!sha) {
+                    throw new Error(
+                        'O GitHub não retornou o SHA necessário para exclusão.'
+                    );
+                }
 
                 setTimeout(async () => {
-
                     try {
-
-                        await this.uploader.delete(
-                            filePath,
-                            sha
-                        );
-
+                        await this.uploader.delete(filePath, sha);
                     } catch (deleteError) {
-
                         console.error(
                             `[Uploader] Falha ao deletar ${filePath}:`,
                             deleteError.message
                         );
                     }
-
                 }, 10 * 60 * 1000);
             }
 
             return download_url;
 
         } catch (error) {
-
             const errorMessage =
                 error.response?.data?.message ||
                 error.message;
@@ -384,69 +398,10 @@ class UploaderService {
     }
 }
 
+const serviceInstance = new UploaderService(CONFIG);
 
-class GitHubUploader {
-
-    constructor(token, repo) {
-
-        this.headers = {
-            'Accept': 'application/vnd.github.v3+json',
-            'Authorization': `Bearer ${token}`
-        };
-
-        this.apiUrl =
-            `${CONFIG.GITHUB.API_URL}/${repo}/contents`;
-    }
-
-    async upload(buffer, filePath) {
-
-        const base64Content =
-            buffer.toString('base64');
-
-        const response = await axios.put(
-            `${this.apiUrl}/${filePath}`,
-            {
-                message: `Upload: ${filePath}`,
-                content: base64Content
-            },
-            {
-                headers: this.headers,
-                timeout: CONFIG.DEFAULT_TIMEOUT_MS
-            }
-        );
-
-        return response.data.content;
-    }
-
-    async delete(filePath, sha) {
-
-        await axios.delete(
-            `${this.apiUrl}/${filePath}`,
-            {
-                headers: this.headers,
-
-                data: {
-                    message: `Delete: ${filePath}`,
-                    sha
-                }
-            }
-        );
-    }
-}
-
-
-const serviceInstance =
-    new UploaderService(CONFIG);
-
-
-async function upload(
-    buffer,
-    deleteAfter10Min = false
-) {
-    return serviceInstance.upload(
-        buffer,
-        deleteAfter10Min
-    );
+async function upload(buffer, deleteAfter10Min = false) {
+    return serviceInstance.upload(buffer, deleteAfter10Min);
 }
 
 export default upload;
