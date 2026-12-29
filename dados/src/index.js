@@ -22014,6 +22014,7 @@ Precisa de ajuda? Entre em contato:
         break;
 
 case 'canvasplay':
+          if (!isOwner) return reply("Este comando é exclusivo para o meu dono!");
   try {
     if (!geral.canvasplay) {
       geral.canvasplay = {
